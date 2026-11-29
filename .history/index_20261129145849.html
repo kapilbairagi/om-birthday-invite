@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Invite</title>
+</head>
+<body>
+    <link rel="stylesheet" href="style.css">
+    
+
+  <!-- 1. Cover -->
+  <div id="cover">Tap to open</div>
+
+  <!-- 2. Main content (shown after the cover opens) -->
+  <main>
+    <section class="reveal"> ...invite names / date... </section>
+    <section class="reveal"> ...party schedule cards... </section>
+    <section class="reveal"> ...photo carousel... </section>
+    <section class="reveal"> ...location card... </section>
+
+    <!-- 3. RSVP goes here -->
+    <section class="rsvp reveal">
+      <h2>Will you join us?</h2>
+      <a class="rsvp-btn"
+         href="https://wa.me/91XXXXXXXXXX?text=Yes!%20I'll%20be%20at%20the%20party%20🎉">
+        RSVP on WhatsApp
+      </a>
+    </section>
+
+    <!-- 4. Closing line -->
+    <footer class="reveal">We can't wait to celebrate with you!</footer>
+  </main>
+
+  <audio id="song" src="song.mp3" preload="auto" loop></audio>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Om's First Birthday · A Little Star is Turning One</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== LOADER ===== -->
+    <div id="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">Om's First Birthday</div>
+    </div>
+
+    <!-- ===== APP ===== -->
+    <div id="app">
+
+        <!-- ===== BOOK COVER ===== -->
+        <section id="cover-section">
+            <div class="blush-roses">
+                <div class="rose"></div>
+                <div class="rose"></div>
+                <div class="rose"></div>
+                <div class="rose"></div>
+            </div>
+
+            <div class="book-wrapper" id="book-wrapper">
+                <div class="book" id="book">
+                    <div class="book-spine"></div>
+                    <div class="book-front">
+                        <div class="star-emblem">
+                            <svg viewBox="0 0 48 48">
+                                <path d="M24 6l4 12h12l-10 7 4 12-10-8-10 8 4-12-10-7h12z" />
+                                <circle cx="24" cy="24" r="3" fill="#e0c8a0" />
+                            </svg>
+                        </div>
+                        <div class="book-title">Om's First<br /><span class="highlight">Birthday</span></div>
+                        <div class="book-sub">A Little Star is Turning One</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tap-hint">
+                <div class="dot"></div>
+                Tap the book to open
+            </div>
+        </section>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main id="main-content">
+
+            <!-- PAGE 1: BIRTHDAY STAR -->
+            <section class="page-birthday" id="birthday-page">
+                <div class="bg-photo" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22800%22><rect fill=%22%23f0e0d0%22 width=%22400%22 height=%22800%22/><circle cx=%22200%22 cy=%22300%22 r=%22180%22 fill=%22%23e8ccc0%22 opacity=%220.4%22/><circle cx=%22120%22 cy=%22500%22 r=%22140%22 fill=%22%23d4b8a8%22 opacity=%220.3%22/></svg>');"></div>
+                <div class="arch-frame"></div>
+                <div class="content">
+                    <div class="medallion">⭐</div>
+                    <div class="together">A Little Star is Turning One</div>
+                    <div class="name" style="animation-delay: 0.5s;">Om Biswas</div>
+                    <div class="subtitle">First Birthday Celebration</div>
+                    <div class="parent">Son of Mr. &amp; Mrs. Biswas</div>
+                    <div class="invite-line">Join us for a day of joy, laughter, and cake as we celebrate our little one's first milestone</div>
+                    <div class="scroll-down">
+                        <span>Scroll</span>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SAVE THE DATE -->
+            <section class="page-save-date">
+                <div class="save-date-title">Save the Date</div>
+                <div class="save-date-sub">Pull to Reveal</div>
+
+                <div class="scroll-container" id="scroll-container">
+                    <div class="scroll-rod"></div>
+                    <div class="scroll-paper" id="scroll-paper">
+                        <div class="scroll-paper-inner">
+                            <div class="corner tl"></div>
+                            <div class="corner tr"></div>
+                            <div class="corner bl"></div>
+                            <div class="corner br"></div>
+                            <div class="star-icon">⭐</div>
+                            <div class="date-big">6 December</div>
+                            <div class="date-small">2026 · Sunday</div>
+                            <div class="date-venue">Cake cutting at 8:00 pm · The Garden Pavilion</div>
+                        </div>
+                    </div>
+                    <div class="scroll-tassel" id="scroll-tassel">
+                        <div class="string"></div>
+                        <div class="tassel-body"></div>
+                    </div>
+                </div>
+                <div class="drag-hint" id="drag-hint">Drag the tassel down</div>
+
+                <div class="countdown-row" id="countdown">
+                    <div class="countdown-item">
+                        <span class="num" id="cd-days">00</span>
+                        <span class="label">Days</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="num" id="cd-hrs">00</span>
+                        <span class="label">Hrs</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="num" id="cd-min">00</span>
+                        <span class="label">Min</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="num" id="cd-sec">00</span>
+                        <span class="label">Sec</span>
+                    </div>
+                </div>
+
+                <button class="btn-calendar" id="add-calendar">Add to Calendar</button>
+            </section>
+
+            <!-- PARTY DETAILS -->
+            <section class="page-party">
+                <div class="section-title">Party Details</div>
+                <div class="section-sub">Swipe to explore</div>
+
+                <div class="carousel-container" id="party-carousel">
+                    <div class="carousel-track" id="party-track">
+                        <!-- Cake Cutting -->
+                        <div class="party-card">
+                            <div class="card-scene">
+                                <div class="scene-img" style="background: linear-gradient(135deg, #f5e6d0, #e8d5b8);"></div>
+                                <div class="scene-overlay"></div>
+                                <div class="card-icon">🎂</div>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-day">Sat, 18 Oct · 4:00 PM</div>
+                                <div class="card-name">Cake Cutting</div>
+                                <div class="card-detail">The Garden Pavilion</div>
+                                <div class="dress-row">
+                                    <div class="swatch" style="background: #f0c8a0;"></div>
+                                    <span class="dress-label">Pastel &amp; playful</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Games & Fun -->
+                        <div class="party-card">
+                            <div class="card-scene">
+                                <div class="scene-img" style="background: linear-gradient(135deg, #f5e6a0, #f0d060);"></div>
+                                <div class="scene-overlay"></div>
+                                <div class="card-icon">🎈</div>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-day">Sat, 18 Oct · 4:30 PM</div>
+                                <div class="card-name">Games &amp; Fun</div>
+                                <div class="card-detail">The Garden Lawn</div>
+                                <div class="dress-row">
+                                    <div class="swatch" style="background: #f0d060;"></div>
+                                    <span class="dress-label">Comfortable play wear</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dinner -->
+                        <div class="party-card">
+                            <div class="card-scene">
+                                <div class="scene-img" style="background: linear-gradient(135deg, #c8e0c0, #a8c8a0);"></div>
+                                <div class="scene-overlay"></div>
+                                <div class="card-icon">🍽️</div>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-day">Sat, 18 Oct · 7:00 PM</div>
+                                <div class="card-name">Dinner</div>
+                                <div class="card-detail">The Banquet Hall</div>
+                                <div class="dress-row">
+                                    <div class="swatch" style="background: #6a9a5a;"></div>
+                                    <span class="dress-label">Smart casual</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Photo Booth -->
+                        <div class="party-card">
+                            <div class="card-scene">
+                                <div class="scene-img" style="background: linear-gradient(135deg, #c8a0d0, #a070b0);"></div>
+                                <div class="scene-overlay"></div>
+                                <div class="card-icon">📸</div>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-day">All Day · 4:00 PM onwards</div>
+                                <div class="card-name">Photo Booth</div>
+                                <div class="card-detail">The Garden Foyer</div>
+                                <div class="dress-row">
+                                    <div class="swatch" style="background: #a070b0;"></div>
+                                    <span class="dress-label">Bring your smiles!</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-dots" id="party-dots"></div>
+            </section>
+
+            <!-- OUR STORY -->
+            <section class="page-story">
+                <div class="section-title">Ohm's Journey</div>
+                <div class="section-sub">Moments we cherish</div>
+
+                <div class="story-carousel" id="story-carousel">
+                    <div class="story-track" id="story-track">
+                        <div class="story-card">
+                            <div class="photo" style="background: linear-gradient(135deg, #e8d5c0, #d4c0a8);">
+                                <div class="overlay"></div>
+                            </div>
+                            <div class="caption">The day you arrived</div>
+                        </div>
+                        <div class="story-card">
+                            <div class="photo" style="background: linear-gradient(135deg, #d4e0d0, #b8c8b0);">
+                                <div class="overlay"></div>
+                            </div>
+                            <div class="caption">Your first smile</div>
+                        </div>
+                        <div class="story-card">
+                            <div class="photo" style="background: linear-gradient(135deg, #e0d0e8, #c8b0d0);">
+                                <div class="overlay"></div>
+                            </div>
+                            <div class="caption">First steps</div>
+                        </div>
+                        <div class="story-card">
+                            <div class="photo" style="background: linear-gradient(135deg, #f0e0c0, #e0c8a0);">
+                                <div class="overlay"></div>
+                            </div>
+                            <div class="caption">One year of love</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-dots" id="story-dots"></div>
+            </section>
+
+            <!-- PARTY HIGHLIGHT / RECEPTION -->
+            <section class="page-reception">
+                <div class="reception-card">
+                    <div class="corner-flower tl" style="background: radial-gradient(circle at 30% 30%, #f7d9d0, #e8b8b0); border-radius: 50%;"></div>
+                    <div class="corner-flower br" style="background: radial-gradient(circle at 30% 30%, #f7d9d0, #e8b8b0); border-radius: 50%;"></div>
+                    <div class="sparkle"></div>
+                    <div class="sparkle"></div>
+                    <div class="sparkle"></div>
+
+                    <div class="invite-to">Join us for the</div>
+                    <div class="grand">First Birthday Party</div>
+                    <div class="reception-icon">🎉</div>
+                    <div class="reception-date">Saturday, 18 October</div>
+                    <div class="reception-date">2025</div>
+                    <div class="reception-detail">4:00 pm onwards · Cake, games &amp; dinner</div>
+                    <div class="reception-detail">The Garden Pavilion, Green Park</div>
+                    <div class="dress-code">Dress code: Pastel &amp; playful</div>
+                </div>
+            </section>
+
+            <!-- LOCATION -->
+            <section class="page-location">
+                <div class="location-header">
+                    <div class="loc-icon">📍</div>
+                    <h2>How to Reach</h2>
+                </div>
+
+                <div class="map-card" id="map-card">
+                    <div class="map-bg">
+                        <div class="map-route"></div>
+                        <div class="map-pin"></div>
+                        <div class="map-label">
+                            <strong>The Garden Pavilion</strong>
+                            Tap to open in Maps
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-detail">
+                    <div class="venue-name">The Garden Pavilion</div>
+                    <div class="venue-address">Green Park, New Delhi 110016</div>
+                </div>
+
+                <div class="location-buttons">
+                    <button class="btn primary" id="get-directions">Get Directions</button>
+                    <button class="btn" id="copy-address">Copy Address</button>
+                </div>
+            </section>
+
+            <!-- CLOSING -->
+            <section class="page-closing">
+                <div class="closing-star">⭐</div>
+                <div class="closing-text">We can't wait to celebrate with you!</div>
+                <div class="closing-line"></div>
+                <div class="family-names">With love, the Biswas Family</div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===== MUSIC TOGGLE ===== -->
+    <div class="music-toggle paused" id="music-toggle">
+        <svg class="play-icon" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+        </svg>
+        <svg class="pause-icon" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+        </svg>
+    </div>
+
+    <!-- ===== AUDIO (Placeholder - replace with your MP3) ===== -->
+    <audio id="bg-music" loop preload="none">   <source src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU9vT18=" type="audio/wav" />
+        Your browser does not support the audio element.
+    </audio>
+</body>
+</html>
