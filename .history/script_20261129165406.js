@@ -1,0 +1,329 @@
+(function() {
+    'use strict';
+
+    // ===== ELEMENTS =====
+    const loader = document.getElementById('loader');
+    const coverSection = document.getElementById('cover-section');
+    const bookWrapper = document.getElementById('book-wrapper');
+    const mainContent = document.getElementById('main-content');
+    const bgMusic = document.getElementById('bg-music');
+
+    // ===== LOADER =====
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            loader.classList.add('hidden');
+        }, 1800);
+    });
+
+    // ===== BOOK OPEN =====
+    let bookOpened = false;
+
+    function openBook() {
+        if (bookOpened) return;
+        bookOpened = true;
+
+        bookWrapper.classList.add('open');
+        // waits 800ms
+        setTimeout(function() {
+            coverSection.classList.add('hidden'); // Hides the cover
+            // waits 600ms
+            setTimeout(function() {
+                mainContent.classList.add('visible'); // Shows the content
+            }, 600);
+        }, 800);
+
+        // 🎵 PLAY MUSIC IMMEDIATELY ON CLICK 🎵
+        bgMusic.volume = 0.4; 
+        bgMusic.play().catch((error) => {
+            console.log("Browser blocked audio play:", error);
+        });
+
+        setTimeout(function() {
+            coverSection.style.transition = 'opacity 1.2s ease, transform 1.2s ease';
+            coverSection.classList.add('hidden');
+
+            setTimeout(function() {
+                mainContent.classList.add('visible');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 600);
+        }, 800);
+    }
+
+    bookWrapper.addEventListener('click', openBook);
+
+    // ===== SAVE THE DATE - PULL TO REVEAL =====
+    const scrollPaper = document.getElementById('scroll-paper');
+    const scrollTassel = document.getElementById('scroll-tassel');
+    const dragHint = document.getElementById('drag-hint');
+    const scrollContainer = document.getElementById('scroll-container');
+    let isDragging = false;
+    let startY = 0;
+    let currentY = 0;
+    let revealed = false;
+
+    function revealScroll() {
+        if (revealed) return;
+        revealed = true;
+        scrollPaper.classList.add('open');
+        dragHint.classList.add('hidden');
+    }
+
+    scrollTassel.addEventListener('click', function(e) {
+        e.stopPropagation();
+        revealScroll();
+    });
+
+    scrollTassel.addEventListener('mousedown', startDrag);
+    scrollTassel.addEventListener('touchstart', startDrag, { passive: false });
+
+    function startDrag(e) {
+        if (revealed) return;
+        e.preventDefault();
+        isDragging = true;
+        startY = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY;
+        currentY = startY;
+        scrollTassel.style.transition = 'none';
+    }
+
+    function onDrag(e) {
+        if (!isDragging) return;
+        e.preventDefault();
+        const clientY = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
+        currentY = clientY;
+        const diff = currentY - startY;
+        if (diff > 40) {
+            revealScroll();
+            isDragging = false;
+            scrollTassel.style.transition = 'transform 0.2s ease';
+            scrollTassel.style.transform = 'translateX(-50%) translateY(10px)';
+            setTimeout(function() {
+                scrollTassel.style.transform = 'translateX(-50%)';
+            }, 300);
+        }
+    }
+
+    function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        scrollTassel.style.transition = 'transform 0.2s ease';
+        scrollTassel.style.transform = 'translateX(-50%)';
+    }
+
+    document.addEventListener('mousemove', onDrag);
+    document.addEventListener('touchmove', onDrag, { passive: false });
+    document.addEventListener('mouseup', endDrag);
+    document.addEventListener('touchend', endDrag);
+
+    scrollContainer.addEventListener('click', function(e) {
+        if (e.target.closest('.scroll-tassel')) return;
+        revealScroll();
+    });
+
+    // ===== COUNTDOWN =====
+    const targetDate = new Date('December 6, 2026 20:00:00').getTime();
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+            document.getElementById('cd-days').textContent = '00';
+            document.getElementById('cd-hrs').textContent = '00';
+            document.getElementById('cd-min').textContent = '00';
+            document.getElementById('cd-sec').textContent = '00';
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hrs = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const min = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const sec = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hrs').textContent = String(hrs).padStart(2, '0');
+        document.getElementById('cd-min').textContent = String(min).padStart(2, '0');
+        document.getElementById('cd-sec').textContent = String(sec).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ===== ADD TO CALENDAR =====
+    document.getElementById('add-calendar').addEventListener('click', function() {
+        const title = encodeURIComponent("Ohm's First Birthday");
+        const details = encodeURIComponent('Join us for cake, games and dinner as we celebrate Ohm turning one!');
+        const location = encodeURIComponent('The Garden Pavilion, Green Park, New Delhi');
+        const start = '20261206T200000'; 
+        const end = '20261206T230000';
+        const url = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + title + '&dates=' + start + '/' + end + '&details=' + details + '&location=' + location;
+        window.open(url, '_blank');
+    });
+
+
+
+    // ===== STORY CAROUSEL =====
+    const storyTrack = document.getElementById('story-track');
+    const storyDots = document.getElementById('story-dots');
+    const storyCards = storyTrack.querySelectorAll('.story-card');
+    let storyIndex = 0;
+    let storyStartX = 0;
+    let storyCurrentX = 0;
+    let storyIsDragging = false;
+    let storyStartTranslate = 0;
+    let storyCurrentTranslate = 0;
+    let storyCardWidth = 0;
+
+    function initStory() {
+        const card = storyCards[0];
+        if (!card) return;
+        const style = getComputedStyle(card);
+        storyCardWidth = card.offsetWidth + parseInt(style.marginRight || 0) + 16;
+        storyCurrentTranslate = -storyIndex * storyCardWidth;
+        storyTrack.style.transform = 'translateX(' + storyCurrentTranslate + 'px)';
+
+        storyDots.innerHTML = '';
+        for (let i = 0; i < storyCards.length; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.dataset.index = i;
+            dot.addEventListener('click', function() {
+                goToStorySlide(parseInt(this.dataset.index));
+            });
+            storyDots.appendChild(dot);
+        }
+        updateStoryBlur();
+    }
+
+    function goToStorySlide(index) {
+        storyIndex = Math.max(0, Math.min(index, storyCards.length - 1));
+        storyCurrentTranslate = -storyIndex * storyCardWidth;
+        storyTrack.style.transition = 'transform 0.45s cubic-bezier(0.23, 1, 0.32, 1)';
+        storyTrack.style.transform = 'translateX(' + storyCurrentTranslate + 'px)';
+        updateStoryDots();
+        updateStoryBlur();
+    }
+
+    function updateStoryDots() {
+        const dots = storyDots.querySelectorAll('.dot');
+        dots.forEach(function(dot, i) {
+            dot.classList.toggle('active', i === storyIndex);
+        });
+    }
+
+    function updateStoryBlur() {
+        storyCards.forEach(function(card, i) {
+            card.classList.toggle('blurred', i !== storyIndex);
+        });
+    }
+
+    storyTrack.addEventListener('mousedown', storyStartDrag);
+    storyTrack.addEventListener('touchstart', storyStartDrag, { passive: true });
+
+    function storyStartDrag(e) {
+        storyIsDragging = true;
+        storyStartX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+        storyStartTranslate = storyCurrentTranslate;
+        storyTrack.style.transition = 'none';
+    }
+
+    function storyOnDrag(e) {
+        if (!storyIsDragging) return;
+        const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+        const diff = clientX - storyStartX;
+        storyCurrentTranslate = storyStartTranslate + diff;
+        storyTrack.style.transform = 'translateX(' + storyCurrentTranslate + 'px)';
+    }
+
+    function storyEndDrag() {
+        if (!storyIsDragging) return;
+        storyIsDragging = false;
+        const diff = storyCurrentTranslate - storyStartTranslate;
+        const threshold = storyCardWidth * 0.2;
+        if (diff < -threshold) {
+            goToStorySlide(storyIndex + 1);
+        } else if (diff > threshold) {
+            goToStorySlide(storyIndex - 1);
+        } else {
+            goToStorySlide(storyIndex);
+        }
+    }
+
+    document.addEventListener('mousemove', storyOnDrag);
+    document.addEventListener('touchmove', storyOnDrag, { passive: true });
+    document.addEventListener('mouseup', storyEndDrag);
+    document.addEventListener('touchend', storyEndDrag);
+
+    // ===== MAP / LOCATION =====
+    document.getElementById('map-card').addEventListener('click', function() {
+        window.open('https://maps.google.com/?q=The+Garden+Pavilion+Green+Park+New+Delhi', '_blank');
+    });
+
+    document.getElementById('get-directions').addEventListener('click', function() {
+        window.open('https://maps.google.com/?q=The+Garden+Pavilion+Green+Park+New+Delhi', '_blank');
+    });
+
+    document.getElementById('copy-address').addEventListener('click', function() {
+        const address = 'The Garden Pavilion, Green Park, New Delhi 110016';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(address).then(function() {
+                const btn = document.getElementById('copy-address');
+                const original = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(function() {
+                    btn.textContent = original;
+                }, 2000);
+            }).catch(function() {
+                fallbackCopy(address);
+            });
+        } else {
+            fallbackCopy(address);
+        }
+    });
+
+    function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            document.execCommand('copy');
+            const btn = document.getElementById('copy-address');
+            const original = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(function() {
+                btn.textContent = original;
+            }, 2000);
+        } catch (e) {
+            // silent
+        }
+        document.body.removeChild(textarea);
+    }
+
+    // ===== INIT =====
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            initParty();
+            initStory();
+        }, 2000);
+    });
+
+    window.addEventListener('resize', function() {
+        const card = partyCards[0];
+        if (card) {
+            const style = getComputedStyle(card);
+            partyCardWidth = card.offsetWidth + parseInt(style.marginRight || 0) + 16;
+            partyCurrentTranslate = -partyIndex * partyCardWidth;
+            partyTrack.style.transform = 'translateX(' + partyCurrentTranslate + 'px)';
+        }
+        const sCard = storyCards[0];
+        if (sCard) {
+            const sStyle = getComputedStyle(sCard);
+            storyCardWidth = sCard.offsetWidth + parseInt(sStyle.marginRight || 0) + 16;
+            storyCurrentTranslate = -storyIndex * storyCardWidth;
+            storyTrack.style.transform = 'translateX(' + storyCurrentTranslate + 'px)';
+        }
+    });
+
+})();

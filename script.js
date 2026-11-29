@@ -23,6 +23,14 @@
         bookOpened = true;
 
         bookWrapper.classList.add('open');
+        // waits 800ms
+        setTimeout(function() {
+            coverSection.classList.add('hidden'); // Hides the cover
+            // waits 600ms
+            setTimeout(function() {
+                mainContent.classList.add('visible'); // Shows the content
+            }, 600);
+        }, 800);
 
         // 🎵 PLAY MUSIC IMMEDIATELY ON CLICK 🎵
         bgMusic.volume = 0.4; 
@@ -112,7 +120,7 @@
     });
 
     // ===== COUNTDOWN =====
-    const targetDate = new Date('October 18, 2025 16:00:00').getTime();
+    const targetDate = new Date('December 6, 2026 20:00:00').getTime();
 
     function updateCountdown() {
         const now = new Date().getTime();
@@ -145,8 +153,8 @@
         const title = encodeURIComponent("Ohm's First Birthday");
         const details = encodeURIComponent('Join us for cake, games and dinner as we celebrate Ohm turning one!');
         const location = encodeURIComponent('The Garden Pavilion, Green Park, New Delhi');
-        const start = '20251018T160000';
-        const end = '20251018T220000';
+        const start = '20261206T200000'; 
+        const end = '20261206T230000';
         const url = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + title + '&dates=' + start + '/' + end + '&details=' + details + '&location=' + location;
         window.open(url, '_blank');
     });
@@ -157,19 +165,21 @@
     const partyCards = partyTrack.querySelectorAll('.party-card');
     let partyIndex = 0;
     let partyStartX = 0;
-    let partyCurrentX = 0;
     let partyIsDragging = false;
     let partyStartTranslate = 0;
     let partyCurrentTranslate = 0;
-    let partyCardWidth = 0;
+
+    // Helper to get exact width including the CSS gap
+    function getPartyCardWidth() {
+        if (!partyCards[0]) return 0;
+        const cardWidth = partyCards[0].offsetWidth;
+        const gap = 16; // Matches the CSS gap
+        return cardWidth + gap;
+    }
 
     function initParty() {
-        const card = partyCards[0];
-        if (!card) return;
-        const style = getComputedStyle(card);
-        partyCardWidth = card.offsetWidth + parseInt(style.marginRight || 0) + 16;
-        partyCurrentTranslate = -partyIndex * partyCardWidth;
-        partyTrack.style.transform = 'translateX(' + partyCurrentTranslate + 'px)';
+        if (!partyCards[0]) return;
+        goToPartySlide(0);
 
         partyDots.innerHTML = '';
         for (let i = 0; i < partyCards.length; i++) {
@@ -186,9 +196,13 @@
 
     function goToPartySlide(index) {
         partyIndex = Math.max(0, Math.min(index, partyCards.length - 1));
-        partyCurrentTranslate = -partyIndex * partyCardWidth;
-        partyTrack.style.transition = 'transform 0.45s cubic-bezier(0.23, 1, 0.32, 1)';
-        partyTrack.style.transform = 'translateX(' + partyCurrentTranslate + 'px)';
+        const cardWidth = getPartyCardWidth();
+        // Calculate the new X position
+        partyCurrentTranslate = -(partyIndex * cardWidth);
+        
+        partyTrack.style.transition = 'transform 0.4s cubic-bezier(0.25, 1, 0.5, 1)';
+        partyTrack.style.transform = `translateX(${partyCurrentTranslate}px)`;
+        
         updatePartyDots();
         updatePartyBlur();
     }
@@ -206,6 +220,7 @@
         });
     }
 
+    // Drag / Swipe Logic
     partyTrack.addEventListener('mousedown', partyStartDrag);
     partyTrack.addEventListener('touchstart', partyStartDrag, { passive: true });
 
@@ -213,7 +228,7 @@
         partyIsDragging = true;
         partyStartX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
         partyStartTranslate = partyCurrentTranslate;
-        partyTrack.style.transition = 'none';
+        partyTrack.style.transition = 'none'; // Disable transition while dragging
     }
 
     function partyOnDrag(e) {
@@ -221,19 +236,26 @@
         const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
         const diff = clientX - partyStartX;
         partyCurrentTranslate = partyStartTranslate + diff;
-        partyTrack.style.transform = 'translateX(' + partyCurrentTranslate + 'px)';
+        partyTrack.style.transform = `translateX(${partyCurrentTranslate}px)`;
     }
 
-    function partyEndDrag() {
+    function partyEndDrag(e) {
         if (!partyIsDragging) return;
         partyIsDragging = false;
-        const diff = partyCurrentTranslate - partyStartTranslate;
-        const threshold = partyCardWidth * 0.2;
+        
+        // Calculate how far we dragged
+        const clientX = e.type === 'touchend' ? e.changedTouches[0].clientX : e.clientX;
+        const diff = clientX - partyStartX;
+        const threshold = getPartyCardWidth() * 0.15; // 15% swipe threshold
+
         if (diff < -threshold) {
+            // Swiped left, go next
             goToPartySlide(partyIndex + 1);
         } else if (diff > threshold) {
+            // Swiped right, go prev
             goToPartySlide(partyIndex - 1);
         } else {
+            // Not enough swipe, snap back to current
             goToPartySlide(partyIndex);
         }
     }
@@ -243,25 +265,33 @@
     document.addEventListener('mouseup', partyEndDrag);
     document.addEventListener('touchend', partyEndDrag);
 
+    // Handle Window Resize (Keeps it responsive)
+    window.addEventListener('resize', function() {
+        if(partyCards.length > 0) {
+            goToPartySlide(partyIndex); // Recalculate positions
+        }
+    });
     // ===== STORY CAROUSEL =====
     const storyTrack = document.getElementById('story-track');
     const storyDots = document.getElementById('story-dots');
     const storyCards = storyTrack.querySelectorAll('.story-card');
     let storyIndex = 0;
     let storyStartX = 0;
-    let storyCurrentX = 0;
     let storyIsDragging = false;
     let storyStartTranslate = 0;
     let storyCurrentTranslate = 0;
-    let storyCardWidth = 0;
+
+    // Helper to get exact width including the CSS gap
+    function getStoryCardWidth() {
+        if (!storyCards[0]) return 0;
+        const cardWidth = storyCards[0].offsetWidth;
+        const gap = 16; // Matches the CSS gap
+        return cardWidth + gap;
+    }
 
     function initStory() {
-        const card = storyCards[0];
-        if (!card) return;
-        const style = getComputedStyle(card);
-        storyCardWidth = card.offsetWidth + parseInt(style.marginRight || 0) + 16;
-        storyCurrentTranslate = -storyIndex * storyCardWidth;
-        storyTrack.style.transform = 'translateX(' + storyCurrentTranslate + 'px)';
+        if (!storyCards[0]) return;
+        goToStorySlide(0);
 
         storyDots.innerHTML = '';
         for (let i = 0; i < storyCards.length; i++) {
@@ -278,9 +308,14 @@
 
     function goToStorySlide(index) {
         storyIndex = Math.max(0, Math.min(index, storyCards.length - 1));
-        storyCurrentTranslate = -storyIndex * storyCardWidth;
-        storyTrack.style.transition = 'transform 0.45s cubic-bezier(0.23, 1, 0.32, 1)';
-        storyTrack.style.transform = 'translateX(' + storyCurrentTranslate + 'px)';
+        const cardWidth = getStoryCardWidth();
+        
+        // Calculate the new X position
+        storyCurrentTranslate = -(storyIndex * cardWidth);
+        
+        storyTrack.style.transition = 'transform 0.4s cubic-bezier(0.25, 1, 0.5, 1)';
+        storyTrack.style.transform = `translateX(${storyCurrentTranslate}px)`;
+        
         updateStoryDots();
         updateStoryBlur();
     }
@@ -298,6 +333,7 @@
         });
     }
 
+    // Drag / Swipe Logic
     storyTrack.addEventListener('mousedown', storyStartDrag);
     storyTrack.addEventListener('touchstart', storyStartDrag, { passive: true });
 
@@ -305,7 +341,7 @@
         storyIsDragging = true;
         storyStartX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
         storyStartTranslate = storyCurrentTranslate;
-        storyTrack.style.transition = 'none';
+        storyTrack.style.transition = 'none'; // Disable transition while dragging
     }
 
     function storyOnDrag(e) {
@@ -313,19 +349,26 @@
         const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
         const diff = clientX - storyStartX;
         storyCurrentTranslate = storyStartTranslate + diff;
-        storyTrack.style.transform = 'translateX(' + storyCurrentTranslate + 'px)';
+        storyTrack.style.transform = `translateX(${storyCurrentTranslate}px)`;
     }
 
-    function storyEndDrag() {
+    function storyEndDrag(e) {
         if (!storyIsDragging) return;
         storyIsDragging = false;
-        const diff = storyCurrentTranslate - storyStartTranslate;
-        const threshold = storyCardWidth * 0.2;
+        
+        // Calculate how far we dragged
+        const clientX = e.type === 'touchend' ? e.changedTouches[0].clientX : e.clientX;
+        const diff = clientX - storyStartX;
+        const threshold = getStoryCardWidth() * 0.15; // 15% swipe threshold
+
         if (diff < -threshold) {
+            // Swiped left, go next
             goToStorySlide(storyIndex + 1);
         } else if (diff > threshold) {
+            // Swiped right, go prev
             goToStorySlide(storyIndex - 1);
         } else {
+            // Not enough swipe, snap back to current
             goToStorySlide(storyIndex);
         }
     }
@@ -334,6 +377,14 @@
     document.addEventListener('touchmove', storyOnDrag, { passive: true });
     document.addEventListener('mouseup', storyEndDrag);
     document.addEventListener('touchend', storyEndDrag);
+
+    // Handle Window Resize (Keeps it responsive)
+    window.addEventListener('resize', function() {
+        if(storyCards.length > 0) {
+            goToStorySlide(storyIndex); // Recalculate positions
+        }
+    });
+    
 
     // ===== MAP / LOCATION =====
     document.getElementById('map-card').addEventListener('click', function() {
